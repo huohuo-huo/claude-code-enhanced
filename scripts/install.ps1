@@ -57,7 +57,7 @@ if (-not $SkipSettingsMerge) {
   }
 
   $allow = @($settings.permissions.allow)
-  foreach ($tool in @("Read", "Grep", "Glob", "Edit", "Write", "MultiEdit", "WebSearch", "Bash")) {
+  foreach ($tool in @("Read", "Grep", "Glob", "Edit", "Write", "MultiEdit", "WebSearch", "Bash(*)")) {
     if ($allow -notcontains $tool) {
       $allow += $tool
     }

@@ -2,8 +2,8 @@ param(
   [string]$PromptFile = "PROMPT.md",
   [int]$Iterations = 1,
   [string]$Model = "sonnet",
-  [ValidateSet("auto", "dontAsk", "default", "plan", "acceptEdits")]
-  [string]$PermissionMode = "dontAsk",
+  [ValidateSet("auto", "dontAsk", "default", "plan", "acceptEdits", "bypassPermissions")]
+  [string]$PermissionMode = "auto",
   [string[]]$AllowedTools = @(
     "Read",
     "Grep",
@@ -11,7 +11,7 @@ param(
     "Edit",
     "Write",
     "MultiEdit",
-    "Bash"
+    "Bash(*)"
   ),
   [switch]$DryRun
 )
@@ -94,4 +94,3 @@ Autonomous loop bounds for this iteration:
 } finally {
   Remove-Item -LiteralPath $lockFile -Force -ErrorAction SilentlyContinue
 }
-

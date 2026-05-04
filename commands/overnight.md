@@ -1,7 +1,7 @@
 ---
 description: Start a bounded autonomous Claude Code loop for the current project
 argument-hint: <goal> [--iterations N]
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(*)
 ---
 
 # Overnight Safe Loop
@@ -37,14 +37,14 @@ Arguments:
 5. Start the loop:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\scripts\claude-safe-loop.ps1" -PromptFile PROMPT.md -Iterations <iterations> -PermissionMode dontAsk
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\scripts\claude-safe-loop.ps1" -PromptFile PROMPT.md -Iterations <iterations> -PermissionMode auto
 ```
 
 After starting, report the log directory and the effective settings.
 
 ## Safety Rules
 
-- Use `--permission-mode dontAsk` with broad Bash access.
+- Use `--permission-mode auto` with broad `Bash(*)` access so safe commands can be approved automatically.
 - Keep `PROMPT.md` specific enough to survive fresh `claude -p` contexts.
 - Do not stop because of budget, turns, or a `DONE` marker.
 - Stop only after repeated failures or when the safety hook blocks a dangerous command.
@@ -55,4 +55,3 @@ After starting, report the log directory and the effective settings.
 
 $ARGUMENTS:
 - Describe the autonomous task goal.
-
