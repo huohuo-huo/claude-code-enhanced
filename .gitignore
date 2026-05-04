@@ -1,0 +1,16 @@
+.claude/
+node_modules/
+*.log
+*.tmp
+history.jsonl
+sessions/
+projects/
+telemetry/
+cache/
+todos/
+file-history/
+paste-cache/
+usage-data/
+settings.local.json
+*.secret.*
+
