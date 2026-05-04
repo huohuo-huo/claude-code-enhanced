@@ -1,15 +1,6 @@
 # Claude Code Enhanced
 
-一套给 Claude Code 准备的轻量增强配置，重点解决一个很具体的问题：
-
-> 我想让 Claude Code 在本地项目里连续做事，少打断我，但又别把仓库删了。
-
-这个项目不包含 Claude Code 本体，也不替用户安装或破解 Claude Code。你需要先自行安装并登录 Claude Code。本仓库只提供：
-
-- 全局命令：`/auto`、`/overnight`
-- 长任务循环脚本：多轮调用 `claude -p`
-- 最小安全 Hook：只拦截高风险破坏命令
-- Windows / PowerShell 友好的安装脚本和文档
+一套给 Claude Code 准备的轻量增强配置
 
 ## 适合谁
 
